@@ -1,28 +1,25 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>初审员 R1 · 建筑变化标签盲评</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#192f34;font:16px/1.55 system-ui,sans-serif}header{background:#18383e;color:white;padding:17px max(4vw,18px);display:flex;align-items:center;justify-content:space-between;gap:10px}header strong{letter-spacing:.04em}main{max-width:1550px;margin:auto;padding:22px 3vw}h1{font-size:clamp(22px,2.6vw,34px);margin:2px 0 14px}h2{font-size:22px;margin:0 0 14px}small,summary,p{font-size:15px}details,article,aside{border:1px solid #c8d7d7;border-radius:12px;background:white;padding:16px}details{margin-bottom:16px}summary{cursor:pointer;color:#145d60;font-weight:bold}.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);align-items:start;gap:16px}.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}img{display:block;width:100%;height:auto}.action,button,select,input,textarea{font:inherit}button,.action{background:white;border:1px solid #9cb3b3;color:#1b4247;border-radius:7px;padding:7px 12px;cursor:pointer}button:disabled{opacity:.45;cursor:default}button.primary{background:#126064;color:white;border-color:#126064}label{display:block;font-weight:600;margin:12px 0 4px}input,select,textarea{width:100%;padding:7px;border:1px solid #a1b8b7;border-radius:6px;background:white;color:inherit}textarea{resize:vertical}small{color:#46666b}footer{margin-top:18px}dialog{width:96vw;max-width:1450px;max-height:95vh;overflow:auto;border:0;border-radius:10px}dialog img{width:max(100%,988px)}.scroll{overflow:auto}#warning,#message{color:#973e10}progress{accent-color:#70c6bc;width:85px;vertical-align:middle}@media(max-width:800px){.grid{grid-template-columns:1fr}header{flex-wrap:wrap}main{padding:14px}article,aside{padding:12px}}
-</style>
+label small{font-weight:400}select:disabled{background:#f2f6f6;color:#73868a}#status{color:#126064}</style>
 <header><strong>建筑变化标签盲评 · R1</strong><span><span id="count"></span> <progress id="progress" max="40"></progress></span></header>
-<main><details><summary>判读指南与填写要求</summary><h2>看哪里</h2><p>A、B 是两个时相的原始影像。Label 显示原观测标签，白色为变化、黑色为背景、橙色为非标准标签值。B + label 中粉色为观测变化区域，橙色含义相同。青色细框指示待判区域，四格视野和比例相同；上下文帮助理解，只给框内问题投票。极小目标请放大查看。影像边缘的框可能贴边。</p>
-<h2>怎样填</h2><p>T＝确认错误。必须能指出两期建筑变化与原标签的具体矛盾；类型填漏标、背景误标、边界偏小、边界偏大、局部缺失或其他。锚点填写相对青框左上角的横、纵百分比（例如 30%,70%）；多处用分号并与理由对应。N＝未见明确错误：场景可判，说明两期可见的判断依据。U＝无法判断：说明遮挡、阴影、配准、分辨率、编码或上下文等原因。只有橙色像素不能作为错标证据。N/U 的类型及锚点可留空。</p>
-<p>每张卡独立判断，记录有效用时。两份首轮答卷分别封存后再处理分歧。</p></details>
+<main><details><summary>判读指南与填写要求</summary><p>A、B 为两期影像。Label 中白色为变化，黑色为背景。B + label 中粉色为标签覆盖区域。仅判读青框内的建筑变化，框外影像供参考。</p><p>T 表示确认标签有误，请选类型并写明具体矛盾。N 表示未见明确错误，请说明判断依据。U 表示无法判断，请说明原因。</p></details>
 <p id="warning" role="alert" hidden>浏览器无法保存进度。关闭前请导出草稿。</p>
 <div class="grid"><article><div class="line"><small id="position"></small><button id="zoom">放大查看</button></div><h1 id="card"></h1><img id="picture" alt="当前匿名卡的 A、B、原标签与叠加图"><footer class="line"><button id="prev">上一张</button><button id="missing">定位未完成</button><button id="next">下一张</button></footer></article>
-<aside><h2>框内判读</h2><small>仅判断青框内的建筑变化。</small>
-<label for="vote">判断</label><select id="vote"><option value="">请选择</option><option value="T">T · 确认错误</option><option value="N">N · 未见明确错误</option><option value="U">U · 无法判断</option></select>
-<div id="specific"><label for="kind">错误类型</label><select id="kind" disabled><option value="">请选择</option><option>漏标</option><option>背景误标</option><option>边界偏小</option><option>边界偏大</option><option>局部缺失</option><option>其他</option></select><label for="anchor">框内锚点</label><input disabled id="anchor" placeholder="30%,70%"><small>相对青框左上角的横、纵百分比，多处用分号隔开。</small></div>
-<label for="reason">判定依据或不确定原因</label><textarea id="reason" rows="3"></textarea>
-<label for="seconds">有效用时（秒）</label><input id="seconds" type="number" min="1" step="1" placeholder="填写本卡实际判读用时">
-<label for="note">异常或既往接触（选填）</label><textarea id="note" rows="2"></textarea>
+<aside>
+<label for="vote">判断　<small>必填</small></label><select id="vote" required><option value="">请选择判断</option><option value="T">T · 确认错误</option><option value="N">N · 未见明确错误</option><option value="U">U · 无法判断</option></select>
+<label for="kind">类型　<small>仅确认有误时填写</small></label><select id="kind" disabled><option value="">请选择类型</option><option>漏标</option><option>背景误标</option><option>边界偏小</option><option>边界偏大</option><option>局部缺失</option><option>其他</option></select>
+<label for="reason">依据　<small>必填</small></label><textarea id="reason" rows="6" required aria-describedby="hint"></textarea><small id="hint">写明框内位置、A 与 B 的可见差异，以及标签覆盖情况或无法判断的原因。</small>
+<p id="status" role="status"></p>
 <footer class="line"><button id="draft">导出草稿</button><button class="primary" id="finish">导出正式 CSV</button></footer>
 <p id="message" role="status"></p><small>进度保存在本机当前浏览器。请使用同一文件继续填写，完成后交回正式 CSV。</small></aside></div>
 <dialog id="viewer"><button id="close">关闭大图</button><div class="scroll"><img id="large" alt="当前匿名卡原图"></div></dialog></main>
-<script id="data" type="application/json">{"role": "R1", "ids": ["WC4C1E3485A54", "W1721E634DF16", "W6B7635AF62AD", "WD13AE78BC3FB", "W1A7DF1453147", "W9C84E3DD42B7", "W8B5D909E25D2", "W4B84752AE2D1", "W17574C40CDBD", "W1973C98CAE4A", "W2DF5EEB9359A", "W255730D25540", "W3D6D63D38708", "WC7F028254D2E", "WFCC4F103C30C", "W2EC2A8D397C0", "WF8B100F52CF1", "W2807B5D71FDB", "W05C2962CDB9A", "W6A342CAF56C7", "WBBE579015058", "WF28F61C661DB", "WE4F695200A40", "W3AAA9ED59682", "WAD4C40195672", "W98F5F26FB6FF", "W0D586521E693", "WEA59FCC37120", "W5477B4870716", "WF09F74CE4959", "WFF79114A5C9A", "W31A8869AB58B", "W3D99F68E4C22", "WB406C12DFF9C", "W3AFFA68BB47C", "WB82A90AE2A7F", "WCD52885C8DE6", "W51C3738F25A4", "W486EC80DC3A7", "W446803D70DE3"], "headers": ["匿名卡号", "读者", "判断_T_N_U", "错误类型", "框内锚点", "判定依据或不确定原因", "用时秒", "异常或既往接触"]}</script>
+<script id="data" type="application/json">{"role": "R1", "ids": ["WC4C1E3485A54", "W1721E634DF16", "W6B7635AF62AD", "WD13AE78BC3FB", "W1A7DF1453147", "W9C84E3DD42B7", "W8B5D909E25D2", "W4B84752AE2D1", "W17574C40CDBD", "W1973C98CAE4A", "W2DF5EEB9359A", "W255730D25540", "W3D6D63D38708", "WC7F028254D2E", "WFCC4F103C30C", "W2EC2A8D397C0", "WF8B100F52CF1", "W2807B5D71FDB", "W05C2962CDB9A", "W6A342CAF56C7", "WBBE579015058", "WF28F61C661DB", "WE4F695200A40", "W3AAA9ED59682", "WAD4C40195672", "W98F5F26FB6FF", "W0D586521E693", "WEA59FCC37120", "W5477B4870716", "WF09F74CE4959", "WFF79114A5C9A", "W31A8869AB58B", "W3D99F68E4C22", "WB406C12DFF9C", "W3AFFA68BB47C", "WB82A90AE2A7F", "WCD52885C8DE6", "W51C3738F25A4", "W486EC80DC3A7", "W446803D70DE3"], "headers": ["匿名卡号", "读者", "判断_T_N_U", "错误类型", "判定依据或不确定原因"]}</script>
 <script>
 'use strict';
 const {ids,headers,role}=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
-const fields=['vote','kind','anchor','reason','seconds','note'];
+const fields=['vote','kind','reason'];
 const key='whu40-20261226-'+role+'-'+ids[0];
 let answers={}, index=0;
 try {
@@ -34,33 +31,22 @@ function save(){
  try{localStorage.setItem(key,JSON.stringify({answers,current:ids[index]}));}
  catch{$('warning').hidden=false;}
 }
-function validAnchor(value){
- return value.trim().split(/[;；]/).every(pair=>{
-  const parts=pair.trim().split(/[,，]/);
-  return parts.length===2 && parts.every(raw=>{
-   const match=raw.trim().match(/^(\d+(?:\.\d+)?)\s*[%％]$/);
-   return match && Number(match[1])<=100;
-  });
- });
-}
 function complete(id){
  const a=answers[id];
- return a && ['T','N','U'].includes(a.vote) && a.reason.trim() &&
-  Number.isSafeInteger(Number(a.seconds)) && Number(a.seconds)>0 &&
-  (a.vote!=='T'||(a.kind && validAnchor(a.anchor)));
+ return a && ['T','N','U'].includes(a.vote) && a.reason?.trim() && (a.vote!=='T'||a.kind);
 }
 function progress(){
  const done=ids.filter(complete).length;
  $('count').textContent='已完成 '+done+' / '+ids.length;
  $('progress').value=done;
+ $('status').textContent=complete(ids[index])?'本案例已填写完整':'本案例待填写完整';
 }
 function setErrorFields(vote){
  const active=vote==='T';
- for(const id of ['kind','anchor']){
-  $(id).disabled=!active;
-  $(id).required=active;
-  if(!active)$(id).value='';
- }
+ $('kind').disabled=!active;
+ $('kind').required=active;
+ if(!active)$('kind').value='';
+
 }
 function render(){
  const id=ids[index], a=answers[id]||{};
@@ -78,7 +64,7 @@ function go(i){index=i;render();save();}
 fields.forEach(k=>$(k).addEventListener('input',()=>{
  setErrorFields($('vote').value);
  const a=Object.fromEntries(fields.map(f=>[f,$(f).value]));
- answers[ids[index]]=a;
+ answers[ids[index]]={...answers[ids[index]],...a};
  $('message').textContent='';
  progress();save();
 }));
@@ -86,7 +72,7 @@ $('prev').onclick=()=>go(index-1);
 $('next').onclick=()=>go(index+1);
 function missing(){
  const i=ids.findIndex(id=>!complete(id));
- if(i>=0){go(i);$('message').textContent='本卡尚未完成。请核对判断、依据和正整数用时；T 还需类型和有效的百分比锚点。';}
+ if(i>=0){go(i);$('message').textContent='本卡尚未完成。请填写判断和依据，确认有误时还需选择类型。';}
  else $('message').textContent='所有卡片均已完成，可导出正式 CSV。';
  return i>=0;
 }
@@ -97,7 +83,7 @@ function download(draft){
  if(!draft && missing())return;
  const rows=ids.map(id=>{
   const a=answers[id]||{};
-  return [id,role,a.vote,a.vote==='T'?a.kind:'',a.vote==='T'?a.anchor:'',a.reason,a.seconds,a.note];
+  return [id,role,a.vote,a.vote==='T'?a.kind:'',a.reason];
  });
  const csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
  const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
